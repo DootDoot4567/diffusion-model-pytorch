@@ -4,9 +4,10 @@ matplotlib.use("TkAgg")
 import matplotlib.pyplot as plt
 import pandas as pd
 import numpy as np
+import torch
 from dotenv import load_dotenv
 import os
-from torchvision import datasets
+from torch.utils.data import Dataset, TensorDataset, DataLoader
 from sklearn.model_selection import train_test_split
 from collections import Counter
 
@@ -52,16 +53,24 @@ X_train, X_val, Y_train, Y_val = train_test_split(X_train, Y_train, test_size=0.
 
 # 2. creating datasets using torch
 
-# trainset = datasets.ImageFolder(root='data/train', transform=train_transform)
-# testset = datasets.ImageFolder(root='data/test', transform=test_transform)
+X_train_tensor = torch.tensor(X_train, dtype=torch.float32).permute(0, 3, 1, 2)  # shape: (# of Examples, Height, Width, RGB)
+Y_train_tensor = torch.tensor(Y_train, dtype=torch.float32)
+
+X_val_tensor = torch.tensor(X_val, dtype=torch.float32).permute(0, 3, 1, 2)
+Y_val_tensor = torch.tensor(Y_val, dtype=torch.float32)
+
+X_test_tensor = torch.tensor(X_test, dtype=torch.float32).permute(0, 3, 1, 2)
+Y_test_tensor = torch.tensor(Y_test, dtype=torch.float32)
+
+train_dataset = TensorDataset(X_train_tensor, Y_train_tensor)
+val_dataset = TensorDataset(X_val_tensor, Y_val_tensor)
+test_dataset = TensorDataset(X_test_tensor, Y_test_tensor)
 
 # 3. creating loaders using torch
 
-# trainloader = torch.utils.data.DataLoader(trainset, batch_size=32,
-#                                           shuffle=True)
-
-# testloader = torch.utils.data.DataLoader(testset, batch_size=32,
-#                                           shuffle=True)
+train_loader = DataLoader(train_dataset, batch_size=64, shuffle=True)
+val_loader = DataLoader(val_dataset, batch_size=64)
+test_loader = DataLoader(test_dataset, batch_size=64)
 
 
 #           IMAGE PLOTS
