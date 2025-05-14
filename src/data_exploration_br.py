@@ -168,3 +168,4 @@ for i in range(labels_numpy.shape[1]):
 
 #https://stackoverflow.com/questions/67799246/weighted-random-sampler-oversample-or-undersample
 
+#https://huggingface.co/docs/diffusers/en/using-diffusers/unconditional_image_generation
