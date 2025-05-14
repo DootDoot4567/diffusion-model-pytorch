@@ -224,7 +224,7 @@ def train_loop(config, model, noise_scheduler, optimizer, train_loader, lr_sched
                 else:
                     pipeline.save_pretrained(config.output_dir)
 
-
+#evaluator for the model
 def evaluate(config, epoch, pipeline):
     # Sample some images from random noise (this is the backward diffusion process).
     # The default pipeline output type is `List[PIL.Image]`
