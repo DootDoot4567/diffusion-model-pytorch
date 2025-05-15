@@ -105,9 +105,9 @@ shape_counts = Counter(image_shapes)
 #first plot - bar graph for class distribution
 fig, ax = plt.subplots()
 
-classes = ['Claas 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5']
+classes = ['Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5']
 counts = list(class_sizes)
-chart_labels = ['Claas 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5']
+chart_labels = ['Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5']
 bar_colors = ['tab:red', 'tab:blue', 'tab:purple', 'tab:orange', 'tab:green']
 
 ax.bar(classes, counts, label=chart_labels, color=bar_colors)
@@ -149,3 +149,23 @@ for i in range(labels_numpy.shape[1]):
         plt.savefig(f"data/plots/avg_img_per_class_{i + 1}.jpg")
         plt.close()
 
+#            TROUBLESHOOTING
+# ----------------------------------------
+# ----------------------------------------
+# ----------------------------------------
+
+#Despite our class data being very imbalanced, we would want to make sure that our classes are all accurately represented in the training loop in order for good results across all classes.
+
+#We could sample examples by oversampling on the underrepresented classes and undersample on the overrepresented classes. 
+
+#We could also make sure that we normalize the classes or even cut out examples from the 2 most weight classes. 
+
+#This would make our model class dependent. However, if we do not care about how good the output looks for our underrepresented classes, then we do not have to implement this.
+
+#Sources:
+
+#https://www.reddit.com/r/MLQuestions/comments/qw6lgc/multiclass_classification_handling_class/
+
+#https://stackoverflow.com/questions/67799246/weighted-random-sampler-oversample-or-undersample
+
+#https://huggingface.co/docs/diffusers/en/using-diffusers/unconditional_image_generation
