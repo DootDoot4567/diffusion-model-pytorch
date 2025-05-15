@@ -62,43 +62,24 @@ class TrainingConfig:
 
 config = TrainingConfig()
 
-
 # loading the image examples and column names
 
 image_numpy = np.load(path_to_img_np)
 labels_numpy = np.load(path_to_class_np)
 
-#split data into train and test
-X_train, X_test, Y_train, Y_test = train_test_split(image_numpy, labels_numpy,test_size=config.test_size, random_state=42)
-
-#split train to also include validation set
-X_train, X_val, Y_train, Y_val = train_test_split(X_train, Y_train, test_size=config.val_size, random_state=42)
-
 # creating datasets using torch
 
-X_train_tensor = torch.tensor(X_train, dtype=torch.float32).permute(0, 3, 1, 2)  # shape: [# of Examples, Height, Width, RGB] or (89400, 16, 16, 3)
-Y_train_tensor = torch.tensor(Y_train, dtype=torch.float32)
-
-X_val_tensor = torch.tensor(X_val, dtype=torch.float32).permute(0, 3, 1, 2)
-Y_val_tensor = torch.tensor(Y_val, dtype=torch.float32)
-
-X_test_tensor = torch.tensor(X_test, dtype=torch.float32).permute(0, 3, 1, 2)
-Y_test_tensor = torch.tensor(Y_test, dtype=torch.float32)
+X_train_tensor = torch.tensor(image_numpy, dtype=torch.float32).permute(0, 3, 1, 2)  # shape: [# of Examples, Height, Width, RGB] or (89400, 16, 16, 3)
+Y_train_tensor = torch.tensor(labels_numpy, dtype=torch.float32)
 
 #changing dataset to [0, 1] scale
 X_train_tensor = X_train_tensor / 255.0
-X_val_tensor   = X_val_tensor / 255.0
-X_test_tensor  = X_test_tensor / 255.0
 
 train_dataset = TensorDataset(X_train_tensor, Y_train_tensor)
-val_dataset = TensorDataset(X_val_tensor, Y_val_tensor)
-test_dataset = TensorDataset(X_test_tensor, Y_test_tensor)
 
 # creating loaders using torch
 
 train_loader = DataLoader(train_dataset, batch_size=config.batch_size, shuffle=True)
-val_loader = DataLoader(val_dataset, batch_size=config.batch_size, shuffle=False)
-test_loader = DataLoader(test_dataset, batch_size=config.batch_size, shuffle=False)
 
 #creating our UNet2D base 
 
