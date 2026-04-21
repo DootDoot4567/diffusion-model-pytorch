@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 set -e
 
-echo "Creating new Data directory"
+echo "Creating new Data/ directory"
 
-mkdir data
+mkdir -p data
+mkdir -p data/plots
 
 echo "Downloading dataset from Kaggle..."
 
@@ -14,18 +15,17 @@ print(path)
 PY
 )
 
-cp -r "$DATA_PATH"/* data/
-
 echo "Dataset downloaded to: $DATA_PATH"
+echo "Copying dataset into repo data directory..."
 
-if [ ! -f .env ]; then
-  cp .env.example .env
-fi
+cp -r "$DATA_PATH"/. data/
 
 cat > .env <<EOF
-DATA_PATH=$DATA_PATH
-TRAIN_PATH=$DATA_PATH/train
-TEST_PATH=$DATA_PATH/test
+PATH_TO_NUMPY_IMGS=$PWD/data/sprites.npy
+PATH_TO_NUMPY_CLASS=$PWD/data/sprites_labels.npy
+PATH_TO_CSV_CLASS=$PWD/data/labels.csv
+PATH_TO_JPG_IMGS=$PWD/data/images
 EOF
 
-echo ".env created successfully."
+echo ".env created successfully"
+echo "Setup is complete"
