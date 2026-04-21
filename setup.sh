@@ -8,7 +8,7 @@ mkdir -p data/plots
 
 echo "Downloading dataset from Kaggle..."
 
-DATA_PATH=$(python3 - <<'PY'
+DATA_PATH=$(python3 - <<'PY' | tail -n 1
 import kagglehub
 path = kagglehub.dataset_download("ebrahimelgazar/pixel-art")
 print(path)
