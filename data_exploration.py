@@ -1,4 +1,4 @@
-import kagglehub
+#import kagglehub
 import matplotlib
 matplotlib.use("TkAgg")
 import matplotlib.pyplot as plt
@@ -16,8 +16,7 @@ from collections import Counter
 
 # 1. import data from kagglehub
 
-#path = kagglehub.dataset_download("ebrahimelgazar/pixel-art")
-#print("Path to dataset files:", path)
+#MOVED TO BASH FILE
 
 
 # 2. loading in environmental variables
