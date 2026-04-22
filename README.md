@@ -1,15 +1,42 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/C8Dse66L)
-# CSC 374 Final Project
+## 📦 Dataset Setup
 
-### Timeline:
+This project uses an external dataset (not included in the repository).
 
- - Data Exploration: In class Tuesday, May 6
- - Final Paper/Code: Last day of finals:
-   - May 12 for groups with at least one Senior
-   - May 14 for non-Seniors
-   - These dates are hard deadlines, no extensions will be given
-  
-### *Notes*
+## 1. Set up your environment
 
- - Keep your repo organized (e.g. add a src folder for code)
- - Commit and push often (your commit history is interpreted as your working history)
+If you are using conda/minconda for virtual enviroments/package manager:
+
+`conda env create -f environment.yml`
+
+`conda activate pixel-art-diffusion`
+
+If you use python to create your virtual environments:
+
+(Create wherever you hold your virtual environments)
+
+`python3 -m venv pixel-art-diffusion`
+
+`source pixel-art-diffusion/bin/activate`
+
+`pip install -r requirements.txt`
+
+### 2. Download the dataset
+Source the set up bash script using:
+
+`bash setup.sh`
+
+This will download the dataset from kaggle and put it in a data directory.
+
+Create the .env file needed for the python scripts.
+
+### 3. Configure paths
+Should you decide to create your own .env file and change the python scripts:
+
+Update the `.env` file with your dataset paths.
+- Use Unix-style paths (`/`), not Windows-style (`\`)
+- Paths should be absolute (e.g., `/home/user/...`)
+- Do not wrap paths in quotes
+
+### 4. Notes
+- Dataset files are ignored via `.gitignore`
+- You are free to organize data locally as needed
